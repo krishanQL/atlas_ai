@@ -7,7 +7,9 @@ import type {
   Metrics,
 } from "@/types";
 
-const API_BASE = process.env.NEXT_PUBLIC_API_URL || "http://localhost:8000";
+const API_BASE = (
+  process.env.NEXT_PUBLIC_API_URL || "http://localhost:8000"
+).replace(/\/+$/, "");
 
 async function getAuthToken(): Promise<string | null> {
   const { supabase } = await import("@/lib/supabase");

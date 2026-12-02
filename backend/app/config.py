@@ -35,8 +35,12 @@ class Settings(BaseSettings):
 
     @property
     def allowed_origins(self) -> list[str]:
-        """Parse comma-separated FRONTEND_URL values into an origin allowlist."""
-        return [origin.strip() for origin in self.frontend_url.split(",") if origin.strip()]
+        """Parse comma-separated FRONTEND_URL values into a normalized origin allowlist."""
+        return [
+            origin.strip().rstrip("/")
+            for origin in self.frontend_url.split(",")
+            if origin.strip()
+        ]
 
     # ------------------------------------------------------------------ #
     # Supabase

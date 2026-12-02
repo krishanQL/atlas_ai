@@ -27,7 +27,7 @@ def app_client(monkeypatch):
     monkeypatch.setenv("SUPABASE_SERVICE_ROLE_KEY", "test-service-role-key")
     monkeypatch.setenv("SUPABASE_DB_URL", "postgresql://test:test@localhost:5432/test")
     monkeypatch.setenv("GEMINI_API_KEY", "test-gemini-key")
-    monkeypatch.setenv("FRONTEND_URL", "http://localhost:3000,https://atlas.example.com")
+    monkeypatch.setenv("FRONTEND_URL", "http://localhost:3000,https://atlas.example.com/")
     monkeypatch.setenv("RIUS_DISABLED", "true")
     monkeypatch.setenv("RATE_LIMIT_REQUESTS", "5")
     monkeypatch.setenv("RATE_LIMIT_WINDOW_SECONDS", "60")
