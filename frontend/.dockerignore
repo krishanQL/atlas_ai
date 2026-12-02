@@ -1,0 +1,9 @@
+.env*
+!.env.example
+node_modules/
+.next/
+out/
+.vercel/
+*.tsbuildinfo
+npm-debug.log*
+.DS_Store
